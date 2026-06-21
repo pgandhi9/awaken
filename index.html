@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#f6e6d9" />
+<title>Awaken</title>
+<style>
+  :root {
+    --bg-0: #f3e9f0;
+    --bg-1: rgba(255,255,255,0.82);
+    --bg-2: rgba(255,255,255,0.66);
+    --line: rgba(60,42,82,0.10);
+    --line-strong: rgba(60,42,82,0.20);
+    --ink: #322a40;
+    --ink-soft: #5d5571;
+    --ink-faint: #8b8399;
+    --dawn-1: #cf7636;   /* warm sunrise amber */
+    --dawn-2: #cf5763;   /* rose */
+    --dawn-3: #8456bd;   /* lavender */
+    --dawn-4: #4c70c2;   /* dawn blue */
+    --glow: rgba(207,118,54,0.28);
+    --radius: 18px;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Cambria", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg-0);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  /* fixed dawn backdrop — sunrise = awakening, the metaphor at the heart of this app */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0.58)),
+      url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23cfe1f6%22%2F%3E%20%3Cstop%20offset%3D%2238%25%22%20stop-color%3D%22%23ece2f1%22%2F%3E%20%3Cstop%20offset%3D%2262%25%22%20stop-color%3D%22%23fbe6d8%22%2F%3E%20%3Cstop%20offset%3D%2282%25%22%20stop-color%3D%22%23ffd9b8%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffcba0%22%2F%3E%20%3C%2FlinearGradient%3E%20%3CradialGradient%20id%3D%22glow%22%20cx%3D%2250%25%22%20cy%3D%2264%25%22%20r%3D%2242%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fff4d2%22%20stop-opacity%3D%220.95%22%2F%3E%20%3Cstop%20offset%3D%2235%25%22%20stop-color%3D%22%23ffe6a8%22%20stop-opacity%3D%220.55%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffe6a8%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3CradialGradient%20id%3D%22sun%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fff6e0%22%2F%3E%20%3Cstop%20offset%3D%2270%25%22%20stop-color%3D%22%23ffe19a%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffd277%22%2F%3E%20%3C%2FradialGradient%3E%20%3ClinearGradient%20id%3D%22hillBack%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e7dcf0%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ded0ec%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22hillMid%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23dcc7e6%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23d0b6df%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22hillFront%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23c9a9da%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23bb98cf%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3C!--%20sky%20--%3E%20%3Crect%20width%3D%221440%22%20height%3D%22900%22%20fill%3D%22url(%23sky)%22%2F%3E%20%3C!--%20soft%20clouds%20--%3E%20%3Cg%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%3E%20%3Cellipse%20cx%3D%22300%22%20cy%3D%22170%22%20rx%3D%22150%22%20ry%3D%2226%22%2F%3E%20%3Cellipse%20cx%3D%22380%22%20cy%3D%22150%22%20rx%3D%22100%22%20ry%3D%2220%22%2F%3E%20%3Cellipse%20cx%3D%221120%22%20cy%3D%22240%22%20rx%3D%22180%22%20ry%3D%2228%22%2F%3E%20%3Cellipse%20cx%3D%221040%22%20cy%3D%22220%22%20rx%3D%22110%22%20ry%3D%2220%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20sun%20%2B%20glow%20--%3E%20%3Ccircle%20cx%3D%22720%22%20cy%3D%22575%22%20r%3D%22430%22%20fill%3D%22url(%23glow)%22%2F%3E%20%3Ccircle%20cx%3D%22720%22%20cy%3D%22575%22%20r%3D%2296%22%20fill%3D%22url(%23sun)%22%2F%3E%20%3C!--%20distant%20birds%20--%3E%20%3Cg%20stroke%3D%22%237b6f8c%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%3E%20%3Cpath%20d%3D%22M250%20300%20q18%20-16%2036%200%20q18%20-16%2036%200%22%2F%3E%20%3Cpath%20d%3D%22M340%20340%20q14%20-12%2028%200%20q14%20-12%2028%200%22%2F%3E%20%3Cpath%20d%3D%22M1080%20360%20q16%20-14%2032%200%20q16%20-14%2032%200%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20layered%20hills%20--%3E%20%3Cpath%20d%3D%22M0%20660%20C%20240%20560%2C%20520%20600%2C%20760%20590%20C%201020%20580%2C%201240%20630%2C%201440%20600%20L1440%20900%20L0%20900%20Z%22%20fill%3D%22url(%23hillBack)%22%20opacity%3D%220.9%22%2F%3E%20%3Cpath%20d%3D%22M0%20740%20C%20300%20660%2C%20560%20700%2C%20820%20690%20C%201080%20680%2C%201280%20720%2C%201440%20700%20L1440%20900%20L0%20900%20Z%22%20fill%3D%22url(%23hillMid)%22%20opacity%3D%220.92%22%2F%3E%20%3Cpath%20d%3D%22M0%20820%20C%20260%20770%2C%20520%20800%2C%20760%20795%20C%201040%20790%2C%201240%20815%2C%201440%20800%20L1440%20900%20L0%20900%20Z%22%20fill%3D%22url(%23hillFront)%22%2F%3E%20%3C%2Fsvg%3E") center / cover no-repeat;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 140px; }
+
+  /* ---------- Header ---------- */
+  header.top {
+    padding: 30px 0 14px;
+    text-align: center;
+  }
+  .mark {
+    display: inline-flex; align-items: center; gap: 11px;
+    font-family: var(--serif);
+    letter-spacing: 0.5px;
+  }
+  .mark .sun {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--dawn-1), var(--dawn-2) 55%, var(--dawn-3));
+    box-shadow: 0 0 26px var(--glow);
+  }
+  .mark h1 { font-size: 25px; font-weight: 600; margin: 0; letter-spacing: 2px; }
+  .tagline { color: var(--ink-faint); font-size: 13px; margin-top: 6px; letter-spacing: 0.4px; }
+
+  /* ---------- Views ---------- */
+  .view { display: none; animation: fade .5s ease; }
+  .view.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Daily line ---------- */
+  .daily {
+    margin: 18px 0 26px;
+    padding: 26px 24px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(255,213,168,0.62), rgba(214,178,232,0.50));
+    border: 1px solid rgba(255,255,255,0.55);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 12px 30px rgba(90,55,100,0.10);
+  }
+  .daily .eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--dawn-1); margin-bottom: 10px; }
+  .daily p { font-family: var(--serif); font-size: 21px; line-height: 1.45; margin: 0; }
+
+  /* ---------- Cards / grid ---------- */
+  .grid { display: grid; gap: 14px; }
+  @media (min-width: 560px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+
+  .card {
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: var(--radius);
+    padding: 20px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 12px 30px rgba(90,55,100,0.10);
+  }
+  .card h3 { margin: 0 0 6px; font-family: var(--serif); font-weight: 600; font-size: 18px; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+  .tap {
+    cursor: pointer; transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .tap:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .tap:active { transform: translateY(0); }
+
+  .nav-card { display: flex; align-items: center; gap: 16px; }
+  .nav-card .ic {
+    flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    font-size: 22px;
+    background: rgba(255,255,255,0.6); border: 1px solid var(--line);
+  }
+  .nav-card .arrow { margin-left: auto; color: var(--ink-faint); font-size: 20px; }
+
+  .section-title {
+    font-family: var(--serif); font-size: 22px; margin: 30px 0 4px; font-weight: 600;
+  }
+  .section-sub { color: var(--ink-faint); font-size: 14px; margin: 0 0 16px; }
+
+  /* ---------- Back link ---------- */
+  .back {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: none; border: none; color: var(--ink-soft); cursor: pointer;
+    font-size: 14px; padding: 18px 0 4px; font-family: var(--sans);
+  }
+  .back:hover { color: var(--ink); }
+
+  /* ---------- Accordion (principles) ---------- */
+  .accordion { border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.55); box-shadow: 0 12px 30px rgba(90,55,100,0.10); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .acc-item + .acc-item { border-top: 1px solid var(--line); }
+  .acc-head {
+    width: 100%; text-align: left; background: var(--bg-1); border: none; color: var(--ink);
+    padding: 18px 20px; cursor: pointer; font-family: var(--sans); display: flex; gap: 14px; align-items: baseline;
+  }
+  .acc-head:hover { background: var(--bg-2); }
+  .acc-num { font-family: var(--serif); color: var(--dawn-2); font-size: 15px; flex: none; width: 26px; }
+  .acc-title { font-size: 16px; font-weight: 500; }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height .35s ease; background: var(--bg-2); }
+  .acc-body .inner { padding: 4px 20px 20px 60px; color: var(--ink-soft); font-size: 15px; }
+  .acc-body .inner .lift { color: var(--dawn-1); font-style: italic; display: block; margin-top: 12px; font-family: var(--serif); }
+  .acc-item.open .acc-body { max-height: 460px; }
+  .acc-item.open .chev { transform: rotate(90deg); }
+  .chev { margin-left: auto; color: var(--ink-faint); transition: transform .3s ease; flex: none; }
+
+  /* ---------- Grounding ---------- */
+  .ground-wrap { text-align: center; padding: 10px 0 0; }
+  .breath-stage {
+    height: 280px; display: grid; place-items: center; position: relative; margin: 8px 0 4px;
+  }
+  .breath {
+    width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--dawn-1), var(--dawn-3) 70%, var(--dawn-4));
+    box-shadow: 0 0 60px var(--glow);
+    display: grid; place-items: center;
+    transition: transform 4s ease-in-out;
+    transform: scale(0.7);
+  }
+  .breath.inhale { transform: scale(1.12); transition: transform 4s ease-in; }
+  .breath.exhale { transform: scale(0.7); transition: transform 4s ease-out; }
+  .breath.hold { transition: transform 4s linear; }
+  .breath span { font-family: var(--serif); font-size: 20px; color: #2a2138; font-weight: 600; }
+  .ground-prompt { font-family: var(--serif); font-size: 17px; color: var(--ink-soft); min-height: 26px; margin: 6px 0 18px; }
+
+  .btn {
+    background: linear-gradient(135deg, var(--dawn-2), var(--dawn-3));
+    color: #1c1726; border: none; border-radius: 999px; padding: 13px 26px;
+    font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(185,138,214,0.25);
+    transition: transform .15s ease, filter .2s ease;
+  }
+  .btn:hover { filter: brightness(1.05); }
+  .btn:active { transform: scale(0.97); }
+  .btn.ghost {
+    background: rgba(255,255,255,0.66); color: var(--ink); box-shadow: 0 6px 18px rgba(90,55,100,0.08);
+    border: 1px solid var(--line-strong); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+
+  .reframe { display: grid; gap: 12px; margin-top: 22px; text-align: left; }
+  .reframe .r {
+    padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.55);
+    background: var(--bg-1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 26px rgba(90,55,100,0.09);
+  }
+  .reframe .r .small { color: var(--ink-faint); font-size: 12px; text-transform: uppercase; letter-spacing: 1.4px; }
+  .reframe .r .big { font-family: var(--serif); font-size: 16px; margin-top: 6px; color: var(--ink); }
+
+  /* ---------- Forms (Your Game / Protocol) ---------- */
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block; font-family: var(--serif); font-size: 16px; margin-bottom: 8px; color: var(--ink);
+  }
+  .field .hint { color: var(--ink-faint); font-size: 13px; margin: -4px 0 8px; }
+  textarea {
+    width: 100%; background: rgba(255,255,255,0.82); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 12px; padding: 13px 14px; font-family: var(--sans); font-size: 15px; line-height: 1.5;
+    resize: vertical; min-height: 70px; transition: border-color .2s ease;
+  }
+  textarea:focus { outline: none; border-color: var(--dawn-3); }
+  .saved-flash {
+    position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px);
+    background: rgba(124,155,224,0.2); border: 1px solid var(--dawn-4); color: var(--ink);
+    padding: 9px 18px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease; backdrop-filter: blur(8px);
+  }
+  .saved-flash.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .game-comp { border-left: 2px solid var(--dawn-2); padding-left: 14px; }
+  .game-comp .role { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--dawn-2); }
+
+  .protocol-block { margin-bottom: 26px; }
+  .protocol-block .when {
+    font-family: var(--serif); font-size: 18px; color: var(--dawn-1); margin: 0 0 4px;
+  }
+  .protocol-block .desc { color: var(--ink-faint); font-size: 14px; margin: 0 0 14px; }
+  .qline { font-size: 15px; color: var(--ink-soft); margin: 0 0 14px; padding-left: 16px; position: relative; }
+  .qline::before { content: "—"; position: absolute; left: 0; color: var(--dawn-3); }
+
+  .reminder-q {
+    display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .reminder-q .t { flex: none; font-family: var(--serif); color: var(--dawn-1); font-size: 14px; width: 64px; }
+  .reminder-q .q { color: var(--ink-soft); font-size: 15px; }
+
+  /* ---------- Bottom nav ---------- */
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: rgba(255,255,255,0.80); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: center; gap: 4px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .tabbar button {
+    background: none; border: none; color: var(--ink-faint); cursor: pointer;
+    font-family: var(--sans); font-size: 10px; letter-spacing: 0.3px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 6px 12px; border-radius: 12px; transition: color .2s ease, background .2s ease;
+    flex: 1; max-width: 110px;
+  }
+  .tabbar button .ti { font-size: 19px; }
+  .tabbar button.active { color: var(--ink); }
+  .tabbar button.active .ti { filter: drop-shadow(0 0 8px var(--glow)); }
+  .tabbar button.grounding-tab.active { color: var(--dawn-1); }
+
+  .lead { color: var(--ink-soft); font-size: 15px; margin: 0 0 18px; }
+  .footnote { color: var(--ink-faint); font-size: 12px; text-align: center; margin-top: 36px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark"><span class="sun"></span><h1>AWAKEN</h1></div>
+    <div class="tagline">small reminders for becoming who you want to be</div>
+  </header>
+
+  <!-- ========================= HOME ========================= -->
+  <section class="view active" id="view-home">
+    <div class="daily">
+      <div class="eyebrow">Today</div>
+      <p id="daily-line">…</p>
+    </div>
+
+    <div class="grid">
+      <div class="card tap nav-card" onclick="go('grounding')">
+        <div class="ic">🫧</div>
+        <div>
+          <h3>When you're struggling</h3>
+          <p>Breathe, slow down, and read something kind.</p>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="card tap nav-card" onclick="go('principles')">
+        <div class="ic">🌅</div>
+        <div>
+          <h3>The 7 principles</h3>
+          <p>The core ideas, in plain language.</p>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="card tap nav-card" onclick="go('game')">
+        <div class="ic">🎮</div>
+        <div>
+          <h3>Your game</h3>
+          <p>Your vision, mission, and daily levers — saved here.</p>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="card tap nav-card" onclick="go('protocol')">
+        <div class="ic">📓</div>
+        <div>
+          <h3>The 1-day reset</h3>
+          <p>Morning, day, and evening questions to find clarity.</p>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="card tap nav-card" onclick="go('reminders')">
+        <div class="ic">⏰</div>
+        <div>
+          <h3>Pattern interrupts</h3>
+          <p>Questions to break autopilot through the day.</p>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+    </div>
+
+    <p class="footnote">Adapted from Dan Koe's "How to fix your entire life in 1 day."<br/>Held gently, for the days that are hard.</p>
+  </section>
+
+  <!-- ========================= GROUNDING ========================= -->
+  <section class="view" id="view-grounding">
+    <button class="back" onclick="go('home')">‹ back</button>
+    <h2 class="section-title">A moment to land</h2>
+    <p class="section-sub">You don't have to fix anything right now. Just breathe.</p>
+
+    <div class="ground-wrap">
+      <div class="breath-stage">
+        <div class="breath" id="breath"><span id="breath-count">start</span></div>
+      </div>
+      <div class="ground-prompt" id="breath-prompt">Box breathing — in for 4, hold 4, out for 4, hold 4.</div>
+      <button class="btn" id="breath-btn" onclick="toggleBreath()">Begin breathing</button>
+    </div>
+
+    <div class="reframe">
+      <div class="r">
+        <div class="small">Remember</div>
+        <div class="big">A bad moment is not a bad life. Feelings are weather, not climate.</div>
+      </div>
+      <div class="r">
+        <div class="small">It's not a discipline failure</div>
+        <div class="big">When you're stuck, you're usually protecting yourself from something. That's not weakness — it's worth being gentle with.</div>
+      </div>
+      <div class="r">
+        <div class="small">The smallest version</div>
+        <div class="big">You don't have to become the whole person today. What's the smallest version of them you could be in the next hour?</div>
+      </div>
+      <div class="r">
+        <div class="small">Trust movement</div>
+        <div class="big">One small action moves you more than a perfect plan. Pick one tiny thing. Do only that.</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:26px;">
+      <button class="btn ghost" onclick="go('game')">See what I'm building →</button>
+    </div>
+  </section>
+
+  <!-- ========================= PRINCIPLES ========================= -->
+  <section class="view" id="view-principles">
+    <button class="back" onclick="go('home')">‹ back</button>
+    <h2 class="section-title">The 7 principles</h2>
+    <p class="section-sub">Tap any one to open it.</p>
+    <div class="accordion" id="acc"></div>
+  </section>
+
+  <!-- ========================= YOUR GAME ========================= -->
+  <section class="view" id="view-game">
+    <button class="back" onclick="go('home')">‹ back</button>
+    <h2 class="section-title">Your game</h2>
+    <p class="lead">Turn your life into something you actually want to play. Fill these in over time — they're meant to evolve. Everything saves automatically on this device.</p>
+    <div id="game-fields"></div>
+    <div style="text-align:center; margin-top:10px;">
+      <button class="btn ghost" onclick="clearGame()">Clear all fields</button>
+    </div>
+  </section>
+
+  <!-- ========================= PROTOCOL ========================= -->
+  <section class="view" id="view-protocol">
+    <button class="back" onclick="go('home')">‹ back</button>
+    <h2 class="section-title">The 1-day reset</h2>
+    <p class="lead">A full day, pen and paper if you can. Morning to dig, daytime to stay awake to it, evening to make sense of it. No need to do it all at once — even one question can shift something.</p>
+    <div id="protocol-content"></div>
+  </section>
+
+  <!-- ========================= REMINDERS ========================= -->
+  <section class="view" id="view-reminders">
+    <button class="back" onclick="go('home')">‹ back</button>
+    <h2 class="section-title">Pattern interrupts</h2>
+    <p class="lead">Set these as phone reminders through the day. They pull you out of autopilot and back to what matters.</p>
+    <div id="reminders-content"></div>
+  </section>
+</div>
+
+<!-- ========================= TAB BAR ========================= -->
+<nav class="tabbar">
+  <button data-view="home" class="active" onclick="go('home')"><span class="ti">🏠</span>Home</button>
+  <button data-view="grounding" class="grounding-tab" onclick="go('grounding')"><span class="ti">🫧</span>Ground</button>
+  <button data-view="principles" onclick="go('principles')"><span class="ti">🌅</span>Principles</button>
+  <button data-view="game" onclick="go('game')"><span class="ti">🎮</span>Game</button>
+  <button data-view="protocol" onclick="go('protocol')"><span class="ti">📓</span>Reset</button>
+</nav>
+
+<div class="saved-flash" id="flash">saved</div>
+
+<script>
+/* ============================ DATA ============================ */
+
+const dailyLines = [
+  "If you want a specific outcome, you must live the lifestyle that creates it — long before you arrive.",
+  "You aren't where you want to be because you aren't yet the person who'd be there. That's changeable.",
+  "All behaviour is goal-oriented. When you're stuck, ask what hidden goal the stuckness is serving.",
+  "A goal isn't a finish line — it's a lens. Change the lens and you change what you notice.",
+  "When your identity feels threatened, it reacts like your body does. Notice the flinch; question it.",
+  "Intelligence is the ability to iterate and persist. Any problem can be solved on a long enough timescale.",
+  "Low intelligence gets stuck on problems. High intelligence keeps trying new angles until one works.",
+  "The bodybuilder doesn't grind to eat well — he'd have to grind to eat badly. Make the good thing your default.",
+  "Trust movement. Life happens at the level of events, not words.",
+  "Your anti-vision — the life you refuse — can aim you more powerfully than any vision.",
+  "What's the smallest version of the person you want to become that you could be tomorrow?",
+  "Where in your life are you trading aliveness for safety?",
+  "Enjoyment is found in progress, not at a finish line that doesn't exist.",
+  "You change fastest right after you get genuinely fed up with standing still.",
+  "Questioning is thinking. Very few people actually do it. Today, do it.",
+  "Reject the known path. Set higher goals. Let some chaos in. That's where growth lives.",
+  "What truth about your current life would be hard to admit to someone you respect?",
+  "What are you avoiding right now by doing what you're doing?",
+  "Your constraints are the rules of the game. Limits are what make it playable.",
+  "The more you play your own game, the more it becomes who you are — and you wouldn't have it any other way."
+];
+
+const principles = [
+  { n: "I", t: "You become the person first",
+    b: "Successful people don't grind to keep their habits — those habits feel natural. If you want the outcome, adopt the lifestyle that produces it as a permanent way of being, not a temporary means to an end.",
+    lift: "Become who'd have it. The result follows the identity." },
+  { n: "II", t: "All behaviour is goal-oriented",
+    b: "Even self-sabotage is aiming at something — usually an unconscious goal like safety, or avoiding judgement. \"I lack discipline\" is often a cover story. Real change means changing the goal underneath, which is really a change in point of view.",
+    lift: "Ask: what is this behaviour actually trying to get me?" },
+  { n: "III", t: "Identity defends itself",
+    b: "You form an identity through repetition, then defend it to stay consistent. When beliefs are challenged, you feel it like a physical threat. That same reflex keeps people stuck in self-images that no longer serve them.",
+    lift: "Notice the flinch. The flinch is the cage." },
+  { n: "IV", t: "The mind grows in stages",
+    b: "From impulsive, to conformist, to building your own principles, to holding them loosely, to seeing all frameworks as useful tools. Wherever you are is fine — moving up always follows the same pattern of questioning and integrating.",
+    lift: "Growth is a direction, not a destination." },
+  { n: "V", t: "Intelligence is getting what you want",
+    b: "Set a goal, act, sense where you are, compare, adjust — and persist. That loop (cybernetics) is what intelligence really is here. Low intelligence quits at the roadblock; high intelligence knows any problem yields on a long enough timescale.",
+    lift: "Iterate and persist. That's the whole game." },
+  { n: "VI", t: "Change fast through honest questions",
+    b: "Transformation tends to go: dissonance (fed up) → uncertainty → discovery. The way through is questioning yourself honestly — building an anti-vision of the life you refuse, and a rough vision of the one you want.",
+    lift: "Get fed up on purpose, then aim the energy." },
+  { n: "VII", t: "Turn your life into a game",
+    b: "Vision = how you win. Anti-vision = what's at stake. One-year goal = the mission. One-month project = the boss fight. Daily levers = the quests. Constraints = the rules. Together they guard your attention like a forcefield.",
+    lift: "Games create flow. So can a well-built life." }
+];
+
+const gameComponents = [
+  { key: "antivision", role: "What's at stake", label: "Anti-vision",
+    hint: "The life you refuse to let happen. Write it vividly enough that it moves you." },
+  { key: "vision", role: "How you win", label: "Vision",
+    hint: "The life you actually want. Imperfect is fine — it's meant to evolve." },
+  { key: "year", role: "The mission", label: "1-year goal",
+    hint: "One concrete thing that would prove you've broken the old pattern." },
+  { key: "month", role: "The boss fight", label: "1-month project",
+    hint: "What to learn, build, or acquire that moves you toward the year goal." },
+  { key: "levers", role: "The quests", label: "Daily levers",
+    hint: "The 2-3 needle-moving actions the person you're becoming would simply do." },
+  { key: "constraints", role: "The rules", label: "Constraints",
+    hint: "What you will not sacrifice to get there." }
+];
+
+const protocol = [
+  { when: "Morning — Excavation", desc: "15–30 minutes. Surface the dissatisfaction, then build the anti-vision and a first draft of your vision.",
+    qs: [
+      "What dull, persistent dissatisfaction have you learned to tolerate?",
+      "What do you complain about repeatedly but never change? Name your top three.",
+      "For each: what would someone watching your behaviour conclude you actually want?",
+      "What truth about your life would be unbearable to admit to someone you respect?",
+      "If nothing changes for 5 years, describe an average Tuesday in full detail.",
+      "Now 10 years. What did you miss? Who gave up on you?",
+      "End of life, safe version: what did you never let yourself feel, try, or become?",
+      "What identity would you have to give up to change? What would it cost socially?",
+      "What's the most embarrassing reason you haven't changed?",
+      "If your behaviour is self-protection — what are you protecting, and at what cost?",
+      "Snap your fingers: the life you actually want in 3 years. Describe a Tuesday.",
+      "What would you have to believe about yourself for that to feel natural?",
+      "What's one thing you'd do this week if you were already that person?"
+    ]},
+  { when: "Through the day — Stay awake to it", desc: "Carry the morning's answers. Let these interrupt your autopilot (see Pattern Interrupts).",
+    qs: [
+      "Keep contemplating what you wrote. Don't let it fade into the day.",
+      "Catch yourself acting from identity-protection rather than genuine desire."
+    ]},
+  { when: "Evening — Synthesis", desc: "Make the insights known, name the enemy, and set goals as lenses.",
+    qs: [
+      "After today, what feels most true about why you've been stuck?",
+      "Name the actual enemy — the internal pattern, not circumstances or people.",
+      "One sentence: what you refuse to let your life become (anti-vision).",
+      "One sentence: what you're building toward, knowing it'll evolve (vision).",
+      "One-year lens: what must be true in a year to know you broke the pattern?",
+      "One-month lens: what must be true in a month for that to stay possible?",
+      "Daily lens: 2-3 actions to timeblock tomorrow that the new you would just do."
+    ]}
+];
+
+const reminders = [
+  { t: "11:00", q: "What am I avoiding right now by doing what I'm doing?" },
+  { t: "13:30", q: "If someone filmed the last two hours, what would they conclude I want?" },
+  { t: "15:15", q: "Am I moving toward the life I hate, or the life I want?" },
+  { t: "17:00", q: "What's the most important thing I'm pretending isn't important?" },
+  { t: "19:30", q: "What did I do today out of identity-protection rather than genuine desire?" },
+  { t: "21:00", q: "When did I feel most alive today? When did I feel most dead?" },
+  { t: "—", q: "What would change if I stopped needing people to see me a certain way?" },
+  { t: "—", q: "Where am I trading aliveness for safety?" },
+  { t: "—", q: "What's the smallest version of who I want to become that I could be tomorrow?" }
+];
+
+/* ============================ RENDER ============================ */
+
+// Daily line based on day of year (stable for the whole day)
+(function setDaily() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const day = Math.floor((now - start) / 86400000);
+  document.getElementById('daily-line').textContent = dailyLines[day % dailyLines.length];
+})();
+
+// Principles accordion
+(function renderPrinciples() {
+  const el = document.getElementById('acc');
+  el.innerHTML = principles.map((p, i) => `
+    <div class="acc-item" data-i="${i}">
+      <button class="acc-head" onclick="toggleAcc(${i})">
+        <span class="acc-num">${p.n}</span>
+        <span class="acc-title">${p.t}</span>
+        <span class="chev">›</span>
+      </button>
+      <div class="acc-body"><div class="inner">${p.b}<span class="lift">${p.lift}</span></div></div>
+    </div>`).join('');
+})();
+
+function toggleAcc(i) {
+  const item = document.querySelector(`.acc-item[data-i="${i}"]`);
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(x => x.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// Your Game fields
+(function renderGame() {
+  const el = document.getElementById('game-fields');
+  el.innerHTML = gameComponents.map(c => `
+    <div class="field game-comp">
+      <div class="role">${c.role}</div>
+      <label for="g-${c.key}">${c.label}</label>
+      <div class="hint">${c.hint}</div>
+      <textarea id="g-${c.key}" data-key="${c.key}" placeholder="Write freely…"></textarea>
+    </div>`).join('');
+  // load + autosave
+  gameComponents.forEach(c => {
+    const ta = document.getElementById('g-' + c.key);
+    ta.value = localStorage.getItem('awaken.game.' + c.key) || '';
+    let timer;
+    ta.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('awaken.game.' + c.key, ta.value);
+        flash();
+      }, 500);
+    });
+  });
+})();
+
+function clearGame() {
+  if (!confirm('Clear all of your game fields on this device? This cannot be undone.')) return;
+  gameComponents.forEach(c => {
+    localStorage.removeItem('awaken.game.' + c.key);
+    document.getElementById('g-' + c.key).value = '';
+  });
+  flash('cleared');
+}
+
+// Protocol — questions + optional saved answers
+(function renderProtocol() {
+  const el = document.getElementById('protocol-content');
+  el.innerHTML = protocol.map((block, bi) => `
+    <div class="protocol-block">
+      <p class="when">${block.when}</p>
+      <p class="desc">${block.desc}</p>
+      ${block.qs.map((q, qi) => `
+        <p class="qline">${q}</p>
+        <textarea data-pkey="p${bi}_${qi}" placeholder="Optional — write your answer here…"></textarea>
+      `).join('')}
+    </div>`).join('');
+  el.querySelectorAll('textarea[data-pkey]').forEach(ta => {
+    const key = 'awaken.protocol.' + ta.dataset.pkey;
+    ta.value = localStorage.getItem(key) || '';
+    let timer;
+    ta.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { localStorage.setItem(key, ta.value); flash(); }, 500);
+    });
+  });
+})();
+
+// Reminders
+(function renderReminders() {
+  document.getElementById('reminders-content').innerHTML =
+    reminders.map(r => `<div class="reminder-q"><span class="t">${r.t}</span><span class="q">${r.q}</span></div>`).join('');
+})();
+
+/* ============================ NAV ============================ */
+function go(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  document.querySelectorAll('.tabbar button').forEach(b =>
+    b.classList.toggle('active', b.dataset.view === view));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (view !== 'grounding') stopBreath();
+}
+
+/* ============================ FLASH ============================ */
+let flashTimer;
+function flash(msg = 'saved') {
+  const f = document.getElementById('flash');
+  f.textContent = msg;
+  f.classList.add('show');
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => f.classList.remove('show'), 1200);
+}
+
+/* ============================ BREATHING ============================ */
+let breathOn = false;
+let breathTimeouts = [];
+const phases = [
+  { cls: 'inhale', label: 'Breathe in', prompt: 'Slowly fill your lungs…' },
+  { cls: 'hold',   label: 'Hold',       prompt: 'Stay here, soft and still…' },
+  { cls: 'exhale', label: 'Breathe out',prompt: 'Let it all go…' },
+  { cls: 'hold',   label: 'Hold',       prompt: 'Rest in the empty space…' }
+];
+
+function toggleBreath() { breathOn ? stopBreath() : startBreath(); }
+
+function startBreath() {
+  breathOn = true;
+  document.getElementById('breath-btn').textContent = 'Stop';
+  runPhase(0);
+}
+
+function runPhase(i) {
+  if (!breathOn) return;
+  const p = phases[i % phases.length];
+  const ball = document.getElementById('breath');
+  ball.className = 'breath ' + p.cls;
+  document.getElementById('breath-count').textContent = p.label;
+  document.getElementById('breath-prompt').textContent = p.prompt;
+  const t = setTimeout(() => runPhase(i + 1), 4000);
+  breathTimeouts.push(t);
+}
+
+function stopBreath() {
+  breathOn = false;
+  breathTimeouts.forEach(clearTimeout);
+  breathTimeouts = [];
+  const btn = document.getElementById('breath-btn');
+  if (btn) btn.textContent = 'Begin breathing';
+  const ball = document.getElementById('breath');
+  if (ball) { ball.className = 'breath'; }
+  const c = document.getElementById('breath-count');
+  if (c) c.textContent = 'start';
+  const pr = document.getElementById('breath-prompt');
+  if (pr) pr.textContent = 'Box breathing — in for 4, hold 4, out for 4, hold 4.';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe1f6"/>
+      <stop offset="38%" stop-color="#ece2f1"/>
+      <stop offset="62%" stop-color="#fbe6d8"/>
+      <stop offset="82%" stop-color="#ffd9b8"/>
+      <stop offset="100%" stop-color="#ffcba0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="64%" r="42%">
+      <stop offset="0%" stop-color="#fff4d2" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#ffe6a8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffe6a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff6e0"/>
+      <stop offset="70%" stop-color="#ffe19a"/>
+      <stop offset="100%" stop-color="#ffd277"/>
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7dcf0"/>
+      <stop offset="100%" stop-color="#ded0ec"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dcc7e6"/>
+      <stop offset="100%" stop-color="#d0b6df"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9a9da"/>
+      <stop offset="100%" stop-color="#bb98cf"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1440" height="900" fill="url(#sky)"/>
+
+  <!-- soft clouds -->
+  <g fill="#ffffff" opacity="0.45">
+    <ellipse cx="300" cy="170" rx="150" ry="26"/>
+    <ellipse cx="380" cy="150" rx="100" ry="20"/>
+    <ellipse cx="1120" cy="240" rx="180" ry="28"/>
+    <ellipse cx="1040" cy="220" rx="110" ry="20"/>
+  </g>
+
+  <!-- sun + glow -->
+  <circle cx="720" cy="575" r="430" fill="url(#glow)"/>
+  <circle cx="720" cy="575" r="96" fill="url(#sun)"/>
+
+  <!-- distant birds -->
+  <g stroke="#7b6f8c" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55">
+    <path d="M250 300 q18 -16 36 0 q18 -16 36 0"/>
+    <path d="M340 340 q14 -12 28 0 q14 -12 28 0"/>
+    <path d="M1080 360 q16 -14 32 0 q16 -14 32 0"/>
+  </g>
+
+  <!-- layered hills -->
+  <path d="M0 660 C 240 560, 520 600, 760 590 C 1020 580, 1240 630, 1440 600 L1440 900 L0 900 Z" fill="url(#hillBack)" opacity="0.9"/>
+  <path d="M0 740 C 300 660, 560 700, 820 690 C 1080 680, 1280 720, 1440 700 L1440 900 L0 900 Z" fill="url(#hillMid)" opacity="0.92"/>
+  <path d="M0 820 C 260 770, 520 800, 760 795 C 1040 790, 1240 815, 1440 800 L1440 900 L0 900 Z" fill="url(#hillFront)"/>
+</svg>
